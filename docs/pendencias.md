@@ -29,6 +29,4 @@ Nada daqui foi mudado na migração, porque depende de escolha ou de acesso do d
 
 ## Publicação
 
-- [ ] O campo "homepage" do repositório no GitHub aponta para um endereço que responde 404. O que funciona é `https://landing-page-nft-three.vercel.app`.
-- [ ] Depois de juntar na `main`, conferir o build do Vite na Vercel. Ele não foi testado lá.
 - [ ] Se quiser o GitHub Pages, ligar em Settings e disparar o workflow `pages`. Ele não foi testado.
