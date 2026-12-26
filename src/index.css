@@ -88,16 +88,19 @@
     background-size: 100% 3px;
   }
 
-  .hero-curve {
-    border-radius: 0 0 50% 50% / 0 0 5vw 5vw;
+  .hero-backdrop {
+    border-radius: 0 0 50% 50% / 0 0 max(5vw, 2.5rem) max(5vw, 2.5rem);
+    background:
+      radial-gradient(42% 60% at 0% 62%, rgb(6 255 238 / 0.16), transparent),
+      linear-gradient(var(--color-night), var(--color-dusk));
   }
 
   .hero-glow::before {
     position: absolute;
     inset: 0 -55% -15%;
     background:
-      radial-gradient(38% 34% at 56% 68%, rgb(251 3 247 / 0.42), transparent),
-      radial-gradient(50% 50% at 50% 55%, rgb(112 0 255 / 0.65), transparent);
+      radial-gradient(34% 32% at 56% 66%, rgb(251 3 247 / 0.42), transparent),
+      radial-gradient(50% 45% at 50% 55%, rgb(112 0 255 / 0.65), transparent);
     content: '';
   }
 
@@ -108,6 +111,13 @@
   @media (min-width: 64rem) {
     .hero-hand {
       mask-image: none;
+    }
+
+    .hero-glow::before {
+      inset: -15% -120%;
+      background:
+        radial-gradient(18% 34% at 52% 66%, rgb(251 3 247 / 0.42), transparent),
+        radial-gradient(48% 50% at 50% 50%, rgb(112 0 255 / 0.6), transparent);
     }
   }
 
@@ -142,7 +152,7 @@
 
 @utility shell {
   width: 100%;
-  max-width: 90rem;
+  max-width: 100rem;
   margin-inline: auto;
   padding-inline: var(--spacing-gutter);
 }

@@ -6,10 +6,10 @@ export function Hero() {
   const demoRef = useReveal<HTMLDivElement>();
 
   return (
-    <section id="inicio" className="hero-curve overflow-clip bg-linear-to-b from-night to-dusk">
-      <div className="shell grid gap-x-12 gap-y-10 pt-14 pb-24 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:grid-rows-[1fr_1fr] lg:pt-0 lg:pb-28">
+    <section id="inicio" className="hero-backdrop overflow-clip">
+      <div className="shell grid gap-x-12 gap-y-10 pt-14 pb-24 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:grid-rows-[auto_auto] lg:gap-y-14 lg:pt-0 lg:pb-12">
         <div className="relative z-1 lg:self-end">
-          <h1 className="bg-linear-to-b from-lilac to-iris bg-clip-text font-display text-hero font-semibold text-balance text-transparent">
+          <h1 className="bg-linear-to-b from-lilac to-iris bg-clip-text font-display text-hero font-bold text-balance text-transparent">
             Tenha Calma &amp; Colete suas NFTs.
           </h1>
           <p className="mt-6 max-w-[38rem] text-lead lg:mt-8">

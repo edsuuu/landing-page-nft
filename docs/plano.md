@@ -65,7 +65,7 @@ A página continua a mesma: fundo violeta escuro, manchas de luz magenta, violet
 
 Regras gerais
 
-- Celular primeiro. Conteúdo em contêiner de até 1440 px com margem lateral fluida; manchas e faixas de fundo vão de ponta a ponta, para a página não virar coluna estreita em 1920 px.
+- Celular primeiro. Conteúdo em contêiner de até 1600 px com margem lateral fluida; manchas e faixas de fundo vão de ponta a ponta, para a página não virar coluna estreita em 1920 px.
 - Corpo de texto nunca abaixo de 16 px. Parágrafo alinhado à esquerda, sem justificar.
 - Todo link e botão com área de toque de 44 px e foco visível.
 - Uma só `h1` (título do topo). Cada seção com `h2`; itens com `h3`.

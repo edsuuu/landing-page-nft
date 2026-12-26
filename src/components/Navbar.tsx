@@ -50,9 +50,9 @@ export function Navbar() {
 
         <div
           id="menu"
-          className={`${isOpen ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-white/30 bg-dusk pb-8 md:static md:flex md:flex-1 md:items-center md:justify-between md:overflow-visible md:border-0 md:bg-transparent md:pb-0`}
+          className={`${isOpen ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-white/30 bg-dusk pb-8 md:static md:flex md:flex-1 md:items-center md:justify-end md:overflow-visible md:border-0 md:bg-transparent md:pb-0`}
         >
-          <ul className="md:mx-auto md:flex md:gap-2 lg:gap-6">
+          <ul className="md:mx-auto md:flex md:gap-2 lg:gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
             {links.map(({ href, label }) => (
               <li key={href} className="border-b border-white/15 md:border-0">
                 <a
