@@ -58,7 +58,7 @@ export function Collection() {
 
         <ul
           ref={gridRef}
-          className="reveal mx-auto grid w-full max-w-160 grid-cols-2 gap-x-4 gap-y-8 pt-4 pb-6 md:gap-x-14 md:gap-y-10 md:pt-10 md:pb-12"
+          className="reveal mx-auto grid w-full max-w-160 lg:mx-0 grid-cols-2 gap-x-4 gap-y-8 pt-4 pb-6 md:gap-x-14 md:gap-y-10 md:pt-10 md:pb-12"
         >
           {items.map(({ image, alt, name, price, offset }) => (
             <li key={name} className={`nft-frame ${offset}`}>

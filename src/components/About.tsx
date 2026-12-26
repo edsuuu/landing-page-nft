@@ -18,7 +18,7 @@ export function About() {
 
   return (
     <section id="sobre" className="py-section">
-      <div className="about-panel mr-gutter grid items-center gap-12 rounded-r-[3.5rem] border-2 border-l-0 border-white bg-black/88 py-12 pr-5 md:rounded-r-[9rem] md:py-16 md:pr-16 lg:grid-cols-2 lg:rounded-r-[18.75rem] lg:pr-24 xl:gap-20 xl:pr-36">
+      <div className="about-panel mr-gutter grid items-center gap-12 rounded-r-[3.5rem] border-2 border-l-0 border-white bg-black/88 py-12 pr-5 md:rounded-r-[9rem] md:py-16 md:pr-16 lg:grid-cols-2 lg:pr-20 xl:gap-20 xl:rounded-r-[18.75rem] xl:pr-36">
         <div>
           <SectionTitle>Porque escolher-nos?</SectionTitle>
           <div ref={textRef} className="reveal mt-10 max-w-[38rem] space-y-6 text-lead text-mint">
@@ -33,7 +33,7 @@ export function About() {
           </div>
         </div>
 
-        <ul ref={gridRef} className="reveal grid w-full max-w-130 grid-cols-2 gap-3 sm:gap-6 lg:justify-self-end">
+        <ul ref={gridRef} className="reveal grid w-full grid-cols-2 gap-3 sm:gap-6 lg:max-w-130 lg:justify-self-end">
           {benefits.map(({ icon, title, glow }) => (
             <li
               key={title}
