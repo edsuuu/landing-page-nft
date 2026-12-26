@@ -89,3 +89,16 @@ Uma entrada por decisão cara de desfazer: opções, escolha e motivo.
 - Opções: manter as elipses com `filter: blur` no fundo da página; degradê radial atrás da mão.
 - Escolha: degradê radial atrás da mão.
 - Motivo: o magenta sai de trás do título e do menu em qualquer largura, e o navegador não precisa desfocar uma área do tamanho da tela.
+
+## 16. Nome e preço das NFTs em texto, não dentro da imagem
+
+- Opções: usar os cartões como estavam, com moldura, nome e preço desenhados na imagem de 223 px; recortar só a arte e escrever o resto em HTML.
+- Escolha: recortar a arte (193 px) e escrever nome e preço com os mesmos valores. A moldura virou CSS e o símbolo do Ether virou `eth.svg`.
+- Motivo: em 320 px a imagem inteira encolhe para cerca de 130 px e o texto dela ficaria com menos de 10 px. Em texto, ele mantém 16 px e o leitor de tela lê.
+- Limite: a arte original só existe em 223 px, então ela aparece ampliada em telas grandes.
+
+## 17. Mapa com qualidade menor
+
+- Opções: manter `cwebp -q 82` (186 KB); `-q 60 -alpha_q 30` (93 KB).
+- Escolha: a segunda.
+- Motivo: metade do peso, sem diferença visível na comparação lado a lado com zoom de 2 vezes.

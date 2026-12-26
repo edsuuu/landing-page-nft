@@ -75,7 +75,7 @@ Seções
 1. Barra: fixa no topo com fundo de vidro. Logo é link para o início. Uma lista de links só, que vira menu recolhível abaixo de 768 px, com botão "Abrir menu" e "Fechar menu", `aria-expanded`, Esc fecha. Login e Register continuam como botões.
 2. Topo: abaixo de 1024 px, título, parágrafo, imagem e bloco "Vamos começar!" empilhados; a partir de 1024 px, duas colunas com a imagem à direita, uma vez só no DOM, na proporção original. A mancha magenta sai de trás do título e do menu para o contraste passar.
 3. Top Criadores: mapa em largura cheia do contêiner e o cartão do criador (que já existe no código) visível, sobre o mapa a partir de 768 px e abaixo dele no celular. Botão "Ver Todos Coletores".
-4. Última coleção NFT: grade 2x2 das quatro imagens com o desencontro vertical de hoje; texto e botão ao lado a partir de 1024 px, acima da grade no celular.
+4. Última coleção NFT: grade 2x2 das quatro imagens, com nome e preço em texto (decisão 16), com o desencontro vertical de hoje; texto e botão ao lado a partir de 1024 px, acima da grade no celular.
 5. Porque escolher-nos: painel escuro com borda branca e canto direito arredondado (raio menor no celular); texto à esquerda, quatro cartões de vidro com brilho colorido em grade 2x2.
 6. Crie e venda seus NFTs: quatro passos em 1 coluna no celular, 2 a partir de 640 px e 4 a partir de 1024 px, numerados de 01 a 04 (é a ordem dos passos, não é dado novo). Linha curva em degradê separando do contato.
 7. Contato: formulário com rótulo "Seu e-mail", campo `type="email"` obrigatório e botão "Enviar Email". Ao enviar um e-mail válido, mostra o aviso "Página de demonstração: o envio ainda não está ligado." Não finge que enviou.
