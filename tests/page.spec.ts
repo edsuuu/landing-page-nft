@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
 
 for (const width of [320, 375, 768, 1024, 1440, 1920]) {
   test(`cabe em ${width}px sem rolagem lateral`, async ({ page }, testInfo) => {
@@ -79,4 +80,228 @@ test('contato só avisa que é demonstração com e-mail válido', async ({ page
   await submit.click();
   await expect(status).toHaveText('Página de demonstração: o envio ainda não está ligado.');
   await page.screenshot({ path: `test-results/fotos/${testInfo.project.name}-aviso.png` });
+});
+
+for (const width of [375, 1440]) {
+  test(`axe não acha violação A nem AA em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    const axe = () => new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+
+    expect((await axe()).violations).toEqual([]);
+
+    if (width >= 768) return;
+
+    await page.getByRole('button', { name: 'Abrir menu' }).click();
+    expect((await axe()).violations).toEqual([]);
+  });
+
+  // O axe não mede texto sobre degradê: aqui o texto some da foto e o pixel mais claro atrás dele vira o fundo.
+  test(`texto sobre degradê tem contraste AA em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+
+    const texts = await page.evaluate(() => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const found = [];
+
+      while (walker.nextNode()) {
+        const range = document.createRange();
+        range.selectNodeContents(walker.currentNode);
+
+        const style = getComputedStyle(walker.currentNode.parentElement!);
+        const size = parseFloat(style.fontSize);
+        const isGradient = style.backgroundClip === 'text';
+
+        found.push({
+          text: walker.currentNode.textContent,
+          color: isGradient ? getComputedStyle(document.documentElement).getPropertyValue('--color-iris') : style.color,
+          minimum: size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700) ? 3 : 4.5,
+          boxes: [...range.getClientRects()].map(({ x, y, width, height }) => ({ x, y, width, height })),
+        });
+      }
+
+      return found.filter(({ boxes }) => boxes.some(({ width }) => width > 0));
+    });
+
+    expect(texts.length).toBeGreaterThan(40);
+
+    await page.addStyleTag({ content: '* { color: transparent !important } .bg-clip-text { background: none !important }' });
+    const photo = (await page.screenshot({ fullPage: true })).toString('base64');
+
+    const failures = await page.evaluate(
+      async ({ texts, photo }) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${photo}`;
+        await image.decode();
+
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext('2d', { willReadFrequently: true })!;
+
+        const brightest = (x: number, y: number, width: number, height: number) => {
+          const { data } = context.getImageData(x, y, Math.max(1, width), Math.max(1, height));
+          let result = 0;
+
+          for (let index = 0; index < data.length; index += 4) {
+            const [red, green, blue] = [...data.subarray(index, index + 3)].map((channel) => {
+              const value = channel / 255;
+
+              return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+            });
+
+            result = Math.max(result, 0.2126 * red! + 0.7152 * green! + 0.0722 * blue!);
+          }
+
+          return result;
+        };
+
+        const foregrounds = texts.map(({ color }) => {
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+
+          return brightest(0, 0, 1, 1);
+        });
+
+        context.drawImage(image, 0, 0);
+
+        return texts.flatMap(({ text, minimum, boxes }, index) => {
+          const background = Math.max(
+            ...boxes.map(({ x, y, width, height }) =>
+              brightest(Math.ceil(x), Math.ceil(y), Math.floor(width) - 1, Math.floor(height) - 1),
+            ),
+          );
+          const ratio = (foregrounds[index]! + 0.05) / (background + 0.05);
+
+          return ratio < minimum ? [`${text}: ${ratio.toFixed(2)} de ${minimum}`] : [];
+        });
+      },
+      { texts, photo },
+    );
+
+    expect(failures).toEqual([]);
+  });
+}
+
+const contentStops = [
+  'Ver Todos Coletores',
+  'Ver todos Coletores',
+  'email',
+  'Enviar Email',
+  'WhatsApp',
+  'Facebook',
+  'Instagram',
+  'YouTube',
+  'Explorar',
+  'NFT',
+  'Colecionáveis',
+  'Realidade virtual',
+  'Centro de ajuda',
+  'Parceiros',
+  'Blog',
+  'Boletim de Notícias',
+  'Sobre nós',
+  'Carreiras',
+  'Apoiar',
+  'Boletim de Notícias',
+  'Política de Privacidade',
+  'Termos & Condições',
+];
+
+const menuStops = ['Criadores', 'Coleção', 'Sobre', 'Contato', 'Login', 'Register'];
+
+async function pressTab(page: Page) {
+  await page.keyboard.press('Tab');
+
+  return page.evaluate(() => {
+    const element = document.activeElement as HTMLElement;
+    const { x, y, width, height } = element.getBoundingClientRect();
+    const { outlineStyle, outlineWidth } = getComputedStyle(element);
+    const top = document.elementFromPoint(x + width / 2, y + height / 2);
+
+    return {
+      name: element.ariaLabel ?? element.querySelector('img')?.alt ?? (element.textContent || element.id),
+      outline: `${outlineStyle} ${outlineWidth}`,
+      isUncovered: element.contains(top),
+    };
+  });
+}
+
+for (const { width, stops } of [
+  { width: 375, stops: ['Início', 'Abrir menu', ...contentStops] },
+  { width: 1440, stops: ['Início', ...menuStops, ...contentStops] },
+]) {
+  test(`Tab segue a ordem da tela com foco visível em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    for (const name of stops) {
+      expect(await pressTab(page)).toEqual({ name, outline: 'solid 2px', isUncovered: true });
+    }
+  });
+}
+
+test('menu do celular funciona só com o teclado e fecha quando o foco sai', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu' }).focus();
+  await page.keyboard.press('Enter');
+
+  for (const name of menuStops) {
+    expect(await pressTab(page)).toEqual({ name, outline: 'solid 2px', isUncovered: true });
+    if (name === 'Coleção') await page.screenshot({ path: `test-results/menu/${testInfo.project.name}-foco.png` });
+  }
+
+  expect(await pressTab(page)).toEqual({ name: 'Ver Todos Coletores', outline: 'solid 2px', isUncovered: true });
+  await expect(page.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('link e botão têm pelo menos 44 por 44 px no celular', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu' }).click();
+
+  const targets = page.locator('a:visible, button:visible, input:visible');
+  await expect(targets).toHaveCount(2 + menuStops.length + contentStops.length);
+
+  const small = await targets.evaluateAll((elements) =>
+    elements
+      .map((element) => ({ html: element.outerHTML, size: element.getBoundingClientRect() }))
+      .filter(({ size }) => size.width < 43.99 || size.height < 43.99),
+  );
+
+  expect(small).toEqual([]);
+});
+
+test('com movimento reduzido nada fica invisível nem rola animado', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+
+  const invisible = await page.locator('body *').evaluateAll((elements) =>
+    elements.filter((element) => getComputedStyle(element).opacity === '0').map((element) => element.outerHTML),
+  );
+
+  expect(invisible).toEqual([]);
+});
+
+test('com movimento ligado cada bloco aparece ao entrar na tela', async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
+  await expect(page.getByRole('heading', { name: 'Crie e venda seus NFTs' })).toHaveCSS('opacity', '0');
+
+  for (const block of await page.locator('.reveal').all()) {
+    await block.scrollIntoViewIfNeeded();
+    await expect(block).toHaveCSS('opacity', '1');
+  }
+
+  await page.screenshot({ path: `test-results/fotos/${testInfo.project.name}-movimento.png`, fullPage: true });
 });
