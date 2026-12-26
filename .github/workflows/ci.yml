@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [work/typescript]
+    branches: [main, work/typescript]
 
 permissions:
   contents: read

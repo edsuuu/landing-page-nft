@@ -108,7 +108,7 @@ Tudo em `src/index.css`, no bloco `@theme` do Tailwind 4. Os valores vêm do SCS
 - Raio: 12 px nos botões, 16 px nos cartões.
 - Botão: uma classe `.btn` em `@layer components`, altura mínima de 44 px, borda em degradê feita com dois fundos (`padding-box` e `border-box`), sem os pseudo-elementos de hoje. Hover ciano como hoje.
 - Foco: `outline: 2px solid var(--color-ice); outline-offset: 3px` em `:focus-visible`.
-- Movimento: entrada das seções com 24 px de deslocamento e fade de 600 ms, uma vez só, por um hook `useReveal` com `IntersectionObserver`. Tudo dentro de `motion-safe`; com `prefers-reduced-motion` o conteúdo já nasce visível. Rolagem suave por CSS (`scroll-behavior`) e `scroll-margin-top` nas âncoras.
+- Movimento: entrada das seções com 24 px de deslocamento e fade de 600 ms, uma vez só, por um hook `useReveal` com `IntersectionObserver`. Tudo dentro de `motion-safe`; com `prefers-reduced-motion` o conteúdo já nasce visível. Rolagem suave por CSS (`scroll-behavior`) e `scroll-padding-top` no `html`.
 
 ## Estrutura final
 

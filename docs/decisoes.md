@@ -35,7 +35,7 @@ Uma entrada por decisão cara de desfazer: opções, escolha e motivo.
 
 ## 6. Âncoras nativas no lugar do `react-scroll`
 
-- Escolha: `<a href="#secao">`, `scroll-behavior: smooth` e `scroll-margin-top`.
+- Escolha: `<a href="#secao">`, `scroll-behavior: smooth` e `scroll-padding-top` no `html` (decisão 19).
 - Motivo: o navegador já faz, e o link passa a funcionar pelo teclado.
 
 ## 7. Duas fontes, servidas pelo próprio site

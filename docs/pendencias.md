@@ -31,6 +31,4 @@ Nada daqui foi mudado na migração, porque depende de escolha ou de acesso do d
 
 - [ ] O campo "homepage" do repositório no GitHub aponta para um endereço que responde 404. O que funciona é `https://landing-page-nft-three.vercel.app`.
 - [ ] Depois de juntar na `main`, conferir o build do Vite na Vercel. Ele não foi testado lá.
-- [ ] Depois de juntar na `main`, tirar de `vercel.json` a regra que desliga o deploy da branch `work/typescript`.
 - [ ] Se quiser o GitHub Pages, ligar em Settings e disparar o workflow `pages`. Ele não foi testado.
-- [ ] O workflow `ci` só roda na branch `work/typescript`. Para testar a `main`, incluí-la em `.github/workflows/ci.yml`.
