@@ -144,3 +144,30 @@ Cada outro arquivo tem 25 KB ou menos. As fontes vêm divididas por alfabeto, e 
 - `.github/workflows/pages.yml` só roda por disparo manual. Não foi disparado, e o Pages continua desligado.
 - Conferido: o build aberto de uma subpasta, por um servidor local, respondeu 200 em todos os arquivos.
 - Falta para usar: juntar na `main`, ligar o Pages com a origem "GitHub Actions" e disparar o workflow `pages`.
+
+## 22. Ajustes da revisão final das fotos
+
+As 18 fotos (Chromium, Firefox e WebKit em 320, 375, 768, 1024, 1440 e 1920 px) foram comparadas com o desenho do plano. O que mudou:
+
+- "Top Criadores" ganhou o mesmo respiro das outras seções. Antes ficava com cerca da metade, porque o topo não somava o espaço dele.
+- Os quatro cartões de "Porque escolher-nos?" crescem até 640 px. Em 1920 px sobrava um vão de 380 px entre eles e o texto.
+- "conecte-a" não quebra mais no hífen em 1024 px. Usei `white-space: nowrap` na palavra: o hífen especial (U+2011) faria o navegador baixar mais 106 KB de fonte.
+- O texto do vídeo e o copyright não deixam mais uma palavra sozinha na última linha. Nos passos usei `text-wrap: pretty`, que nas fotos só fez diferença no WebKit: no Chromium e no Firefox, "desbloqueável." ainda fica sozinha em algumas larguras.
+
+## 23. Versões instaladas
+
+Conferidas no `package-lock.json`. Todas funcionaram juntas; nenhuma precisou voltar para uma anterior.
+
+| Pacote | Versão |
+| --- | --- |
+| `react` e `react-dom` | 19.3.1 |
+| `react-icons` | 5.7.0 |
+| `@fontsource-variable/inter` e `jura` | 6.0.0 |
+| `vite` | 8.4.6 |
+| `@vitejs/plugin-react` | 6.4.0 |
+| `typescript` | 7.1.2 |
+| `tailwindcss` e `@tailwindcss/vite` | 4.3.5 |
+| `@types/react` | 19.3.4 |
+| `@types/react-dom` | 19.3.0 |
+| `@playwright/test` | 1.66.1 |
+| `@axe-core/playwright` | 4.14.1 |
