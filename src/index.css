@@ -1,0 +1,202 @@
+@import 'tailwindcss' source('.');
+
+@theme {
+  --color-night: #160e2a;
+  --color-dusk: #1f1539;
+  --color-plum: #312353;
+  --color-violet: #6147f8;
+  --color-orchid: #bc5eff;
+  --color-sky: #40affd;
+  --color-grape: #ab2ffe;
+  --color-lilac: #e6b9ff;
+  --color-iris: #9e89ff;
+  --color-mint: #80ab9e;
+  --color-ice: #bdf3ff;
+  --color-haze: #a9a4c7;
+  --color-glow-amber: #ffb413;
+  --color-glow-ember: #ff5a13;
+  --color-glow-azure: #2fb8eb;
+  --color-glow-jade: #00e3a5;
+
+  --font-display: 'Jura Variable', sans-serif;
+  --font-sans: 'Inter Variable', sans-serif;
+
+  --text-hero: clamp(2.5rem, 1.6rem + 3.4vw, 5rem);
+  --text-hero--line-height: 1.1;
+  --text-title: clamp(1.875rem, 1.5rem + 1.7vw, 3rem);
+  --text-title--line-height: 1.15;
+  --text-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lead--line-height: 1.65;
+
+  --spacing-gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --spacing-section: clamp(2.5rem, 1.5rem + 3vw, 4.75rem);
+}
+
+@property --btn-fill {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #120b22;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    background-color: var(--color-night);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.25rem;
+    border: 2.5px solid transparent;
+    border-radius: 0.75rem;
+    background:
+      linear-gradient(var(--btn-fill), var(--btn-fill)) padding-box,
+      linear-gradient(to right, var(--color-sky), var(--color-grape)) border-box;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: --btn-fill 0.3s;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      --btn-fill: #0b6373;
+    }
+
+    .nav-link:hover span {
+      background-size: 100% 3px;
+    }
+  }
+
+  .nav-link span {
+    background: linear-gradient(white, white) no-repeat left bottom / 0 3px;
+    padding-block: 0.375rem;
+    transition: background-size 0.4s;
+  }
+
+  .hero-backdrop {
+    border-radius: 0 0 50% 50% / 0 0 max(5vw, 2.5rem) max(5vw, 2.5rem);
+    background:
+      radial-gradient(42% 60% at 0% 62%, rgb(6 255 238 / 0.16), transparent),
+      linear-gradient(var(--color-night), var(--color-dusk));
+  }
+
+  .hero-glow::before {
+    position: absolute;
+    inset: 0 -55% -15%;
+    background:
+      radial-gradient(34% 32% at 56% 66%, rgb(251 3 247 / 0.42), transparent),
+      radial-gradient(50% 45% at 50% 55%, rgb(112 0 255 / 0.65), transparent);
+    content: '';
+  }
+
+  .hero-hand {
+    mask-image: linear-gradient(transparent, black 20%);
+  }
+
+  @media (min-width: 64rem) {
+    .hero-hand {
+      mask-image: none;
+    }
+
+    .hero-glow::before {
+      inset: -15% -120%;
+      background:
+        radial-gradient(18% 34% at 52% 66%, rgb(251 3 247 / 0.42), transparent),
+        radial-gradient(48% 50% at 50% 50%, rgb(112 0 255 / 0.6), transparent);
+    }
+  }
+
+  .collection-backdrop {
+    background:
+      radial-gradient(38% 42% at 34% 52%, rgb(112 0 255 / 0.42), transparent),
+      radial-gradient(34% 40% at 4% 50%, rgb(6 255 238 / 0.14), transparent);
+  }
+
+  .nft-frame {
+    position: relative;
+    padding: 0 0 1rem 13.5%;
+  }
+
+  .nft-frame::before,
+  .nft-frame::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border: 0 solid rgb(255 255 255 / 0.7);
+    pointer-events: none;
+    content: '';
+  }
+
+  .nft-frame::before {
+    top: 8.5%;
+    width: 9.5%;
+    border-width: 1px 0 0 1px;
+  }
+
+  .nft-frame::after {
+    right: 11.5%;
+    height: 23%;
+    border-width: 0 1px 1px 0;
+  }
+
+  .contact-backdrop {
+    background: radial-gradient(46% 50% at 50% 50%, rgb(112 0 255 / 0.4), transparent);
+  }
+
+  .about-panel {
+    padding-left: max(var(--spacing-gutter), 50% - 50rem + var(--spacing-gutter));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-hand {
+      animation: drip 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal {
+      opacity: 0;
+      translate: 0 1.5rem;
+      transition:
+        opacity 0.6s,
+        translate 0.6s;
+    }
+
+    .reveal[data-revealed] {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  @keyframes drip {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
