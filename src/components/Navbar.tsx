@@ -31,7 +31,7 @@ export function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-10 border-b border-white/30 bg-night/80 backdrop-blur-md"
+      className="sticky top-0 z-10 border-b border-white/30 bg-night/95 backdrop-blur-md"
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
       }}
