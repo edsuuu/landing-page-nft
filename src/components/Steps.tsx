@@ -39,7 +39,7 @@ export function Steps() {
 
         <ol
           ref={listRef}
-          className="reveal mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 xl:gap-x-12"
+          className="reveal mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-12"
         >
           {steps.map(({ icon, title, text }, index) => (
             <li key={title}>
@@ -50,7 +50,7 @@ export function Steps() {
                 <span aria-hidden="true" className="h-0.5 flex-1 bg-linear-to-r from-iris to-iris/15" />
                 <img src={icon} alt="" width="64" height="64" loading="lazy" className="size-14 lg:size-16" />
               </div>
-              <h3 className="mt-6 text-xl font-bold xl:text-2xl">{title}</h3>
+              <h3 className="mt-6 text-xl font-bold tracking-tight xl:text-2xl">{title}</h3>
               <p className="mt-3 max-w-[34rem] leading-relaxed">{text}</p>
             </li>
           ))}

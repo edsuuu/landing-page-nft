@@ -14,7 +14,7 @@ const columns = [
   { title: 'Empresa', links: ['Sobre nós', 'Carreiras', 'Apoiar', 'Boletim de Notícias'] },
 ];
 
-const linkClass = 'inline-flex min-h-11 items-center underline-offset-4 hover:underline';
+const linkClass = 'inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline';
 
 export function Footer() {
   return (
@@ -22,7 +22,7 @@ export function Footer() {
       <div className="shell grid gap-x-16 gap-y-12 pt-12 pb-10 md:pt-16 lg:grid-cols-[2fr_3fr] xl:gap-x-32">
         <div>
           <img src={logo} alt="" width="64" height="64" loading="lazy" />
-          <p className="mt-6 max-w-[26rem] text-lead">Mercado NFT incrível, autêntico e único criação digital.</p>
+          <p className="mt-6 max-w-[26rem] text-lead text-balance">Mercado NFT incrível, autêntico e único criação digital.</p>
           <ul className="mt-6 flex gap-4">
             {socials.map(({ name, Icon }) => (
               <li key={name}>
@@ -56,8 +56,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="shell flex flex-col gap-x-10 gap-y-2 pb-8 text-haze md:flex-row md:items-center">
-        <p className="md:mr-auto">Copyright 2022 safira, todos os direitos reservados.</p>
+      <div className="shell flex flex-col gap-x-10 gap-y-2 pb-8 text-haze lg:flex-row lg:items-center">
+        <p className="lg:mr-auto">Copyright 2022 safira, todos os direitos reservados.</p>
         <a href="#" className={linkClass}>
           Política de Privacidade
         </a>

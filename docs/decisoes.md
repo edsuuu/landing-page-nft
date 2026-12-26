@@ -102,3 +102,9 @@ Uma entrada por decisão cara de desfazer: opções, escolha e motivo.
 - Opções: manter `cwebp -q 82` (186 KB); `-q 60 -alpha_q 30` (93 KB).
 - Escolha: a segunda.
 - Motivo: metade do peso, sem diferença visível na comparação lado a lado com zoom de 2 vezes.
+
+## 18. Links sem destino continuam com `#`
+
+- Opções: tirar os links do rodapé; trocar por texto; manter com `href="#"`.
+- Escolha: manter com `href="#"`, sem abrir outra aba. Os ícones sociais e os termos, que eram texto e `span`, viraram links iguais.
+- Motivo: o conteúdo do rodapé fica como era e o teclado chega em todos. Por enquanto eles levam ao início da página; o destino certo é decisão do dono.

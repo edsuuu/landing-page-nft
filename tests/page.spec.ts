@@ -59,7 +59,8 @@ test('menu do celular abre, fecha com Esc e devolve o foco', async ({ page }, te
   await expect(page.getByRole('button', { name: 'Abrir menu' })).toBeFocused();
 });
 
-test('contato só avisa que é demonstração com e-mail válido', async ({ page }) => {
+test('contato só avisa que é demonstração com e-mail válido', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
 
   const email = page.getByLabel('Seu e-mail');
@@ -77,4 +78,5 @@ test('contato só avisa que é demonstração com e-mail válido', async ({ page
   await email.fill('teste@example.com');
   await submit.click();
   await expect(status).toHaveText('Página de demonstração: o envio ainda não está ligado.');
+  await page.screenshot({ path: `test-results/fotos/${testInfo.project.name}-aviso.png` });
 });
