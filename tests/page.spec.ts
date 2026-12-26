@@ -6,6 +6,13 @@ for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
+
+    for (const image of await page.locator('main img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).not.toHaveJSProperty('naturalWidth', 0);
+    }
+
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `test-results/fotos/${testInfo.project.name}-${width}.png`, fullPage: true });
 
     const { scrollWidth, innerWidth } = await page.evaluate(() => ({
@@ -14,6 +21,22 @@ for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     }));
 
     expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
+  });
+}
+
+for (const [label, title] of [
+  ['Criadores', 'Top Criadores'],
+  ['Coleção', 'Última coleção NFT'],
+  ['Sobre', 'Porque escolher-nos?'],
+] as const) {
+  test(`link ${label} leva para a seção`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+
+    const heading = page.getByRole('heading', { level: 2, name: title });
+    await expect(heading).not.toBeInViewport();
+    await page.getByRole('link', { name: label }).click();
+    await expect(heading).toBeInViewport();
   });
 }
 
