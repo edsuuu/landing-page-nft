@@ -48,7 +48,7 @@ export function Steps() {
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span aria-hidden="true" className="h-0.5 flex-1 bg-linear-to-r from-iris to-iris/15" />
-                <img src={icon} alt="" width="64" height="64" loading="lazy" className="size-14 lg:size-16" />
+                <img src={icon} alt="" width="64" height="64" loading="lazy" decoding="async" className="size-14 lg:size-16" />
               </div>
               <h3 className="mt-6 text-xl font-bold tracking-tight xl:text-2xl">{title}</h3>
               <p className="mt-3 max-w-[34rem] leading-relaxed">{text}</p>
@@ -57,7 +57,7 @@ export function Steps() {
         </ol>
       </div>
 
-      <img src={curve} alt="" width="1440" height="56" loading="lazy" className="mt-section h-8 w-full md:h-14" />
+      <img src={curve} alt="" width="1440" height="56" loading="lazy" decoding="async" className="mt-section h-8 w-full md:h-14" />
     </section>
   );
 }

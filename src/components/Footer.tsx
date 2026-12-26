@@ -21,7 +21,7 @@ export function Footer() {
     <footer className="border-t border-white/30">
       <div className="shell grid gap-x-16 gap-y-12 pt-12 pb-10 md:pt-16 lg:grid-cols-[2fr_3fr] xl:gap-x-32">
         <div>
-          <img src={logo} alt="" width="64" height="64" loading="lazy" />
+          <img src={logo} alt="" width="64" height="64" loading="lazy" decoding="async" />
           <p className="mt-6 max-w-[26rem] text-lead text-balance">Mercado NFT incrível, autêntico e único criação digital.</p>
           <ul className="mt-6 flex gap-4">
             {socials.map(({ name, Icon }) => (

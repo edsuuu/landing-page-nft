@@ -17,7 +17,7 @@ export function Creators() {
           alt="Mapa-múndi com pontos ligados por linhas"
           width="1058"
           height="517"
-          loading="lazy"
+          loading="lazy" decoding="async"
           className="h-auto w-full"
         />
         <CreatorCard />
@@ -31,7 +31,7 @@ export function Creators() {
 function CreatorCard() {
   return (
     <article className="mx-auto mt-8 flex w-full max-w-90 items-center gap-4 rounded-2xl border-2 border-white bg-plum p-3 md:absolute md:bottom-0 md:left-[56%] md:mt-0 md:w-auto md:-translate-x-1/2 lg:gap-5 lg:p-4">
-      <img src={avatar} alt="" width="100" height="100" loading="lazy" className="size-14 rounded-xl lg:size-16" />
+      <img src={avatar} alt="" width="100" height="100" loading="lazy" decoding="async" className="size-14 rounded-xl lg:size-16" />
       <div className="flex-1 whitespace-nowrap">
         <h3 className="text-lg font-bold">Wzard Dee</h3>
         <p>4.89 ETH</p>

@@ -62,10 +62,10 @@ export function Collection() {
         >
           {items.map(({ image, alt, name, price, offset }) => (
             <li key={name} className={`nft-frame ${offset}`}>
-              <img src={image} alt={alt} width="193" height="193" loading="lazy" className="aspect-square h-auto w-full" />
+              <img src={image} alt={alt} width="193" height="193" loading="lazy" decoding="async" className="aspect-square h-auto w-full" />
               <h3 className="mt-3 font-semibold md:mt-4 md:text-xl">{name}</h3>
               <p className="mt-1 flex items-center gap-2.5 md:mt-2 md:text-lg">
-                <img src={eth} alt="" width="15" height="24" loading="lazy" />
+                <img src={eth} alt="" width="15" height="24" loading="lazy" decoding="async" />
                 {price}
               </p>
             </li>

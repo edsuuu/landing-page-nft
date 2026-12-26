@@ -24,6 +24,7 @@ export function Hero() {
             alt="Mão de metal líquido com reflexos em azul, rosa e laranja"
             width="555"
             height="783"
+            fetchPriority="high"
             className="hero-hand relative h-auto w-full"
           />
         </div>

@@ -43,7 +43,7 @@ export function About() {
                 aria-hidden="true"
                 className={`absolute top-2 -z-10 size-20 rounded-full opacity-75 blur-[2.5rem] sm:size-28 ${glow}`}
               />
-              <img src={icon} alt="" width="62" height="62" loading="lazy" className="size-13 sm:size-16" />
+              <img src={icon} alt="" width="62" height="62" loading="lazy" decoding="async" className="size-13 sm:size-16" />
               <h3 className="text-ice sm:text-xl">{title}</h3>
             </li>
           ))}

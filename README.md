@@ -2,7 +2,7 @@
 
 ## <a href="https://landing-page-nft-three.vercel.app/" target="_blank">Deploy</a>
 
-<img src="public/Home.PNG" width="100%" height="auto" />
+<img src="docs/Home.PNG" width="100%" height="auto" />
 
 ### Descrição
 
