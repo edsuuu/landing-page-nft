@@ -29,6 +29,7 @@
   --text-lead--line-height: 1.65;
 
   --spacing-gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --spacing-section: clamp(4rem, 2.5rem + 5vw, 8rem);
 }
 
 @property --btn-fill {
@@ -119,6 +120,43 @@
         radial-gradient(18% 34% at 52% 66%, rgb(251 3 247 / 0.42), transparent),
         radial-gradient(48% 50% at 50% 50%, rgb(112 0 255 / 0.6), transparent);
     }
+  }
+
+  .collection-backdrop {
+    background:
+      radial-gradient(38% 42% at 34% 52%, rgb(112 0 255 / 0.42), transparent),
+      radial-gradient(34% 40% at 4% 50%, rgb(6 255 238 / 0.14), transparent);
+  }
+
+  .nft-frame {
+    position: relative;
+    padding: 0 0 1rem 13.5%;
+  }
+
+  .nft-frame::before,
+  .nft-frame::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border: 0 solid rgb(255 255 255 / 0.7);
+    pointer-events: none;
+    content: '';
+  }
+
+  .nft-frame::before {
+    top: 8.5%;
+    width: 9.5%;
+    border-width: 1px 0 0 1px;
+  }
+
+  .nft-frame::after {
+    right: 11.5%;
+    height: 23%;
+    border-width: 0 1px 1px 0;
+  }
+
+  .about-panel {
+    padding-left: max(var(--spacing-gutter), 50% - 50rem + var(--spacing-gutter));
   }
 
   @media (prefers-reduced-motion: no-preference) {
