@@ -99,7 +99,7 @@ for (const width of [375, 1440]) {
   });
 
   // O axe não mede texto sobre degradê: aqui o texto some da foto e o pixel mais claro atrás dele vira o fundo.
-  test(`texto sobre degradê tem contraste AA em ${width}px`, async ({ page }) => {
+  test(`texto sobre degradê tem contraste AA em ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -133,7 +133,7 @@ for (const width of [375, 1440]) {
     await page.addStyleTag({ content: '* { color: transparent !important } .bg-clip-text { background: none !important }' });
     const photo = (await page.screenshot({ fullPage: true })).toString('base64');
 
-    const failures = await page.evaluate(
+    const results = await page.evaluate(
       async ({ texts, photo }) => {
         const image = new Image();
         image.src = `data:image/png;base64,${photo}`;
@@ -170,7 +170,7 @@ for (const width of [375, 1440]) {
 
         context.drawImage(image, 0, 0);
 
-        return texts.flatMap(({ text, minimum, boxes }, index) => {
+        return texts.map(({ text, minimum, boxes }, index) => {
           const background = Math.max(
             ...boxes.map(({ x, y, width, height }) =>
               brightest(Math.ceil(x), Math.ceil(y), Math.floor(width) - 1, Math.floor(height) - 1),
@@ -178,13 +178,16 @@ for (const width of [375, 1440]) {
           );
           const ratio = (foregrounds[index]! + 0.05) / (background + 0.05);
 
-          return ratio < minimum ? [`${text}: ${ratio.toFixed(2)} de ${minimum}`] : [];
+          return { text, minimum, ratio: Number(ratio.toFixed(2)) };
         });
       },
       { texts, photo },
     );
 
-    expect(failures).toEqual([]);
+    const [tightest] = results.toSorted((first, second) => first.ratio / first.minimum - second.ratio / second.minimum);
+    console.log(`${testInfo.project.name} ${width}px, contraste mais apertado:`, tightest);
+
+    expect(results.filter(({ ratio, minimum }) => ratio < minimum)).toEqual([]);
   });
 }
 
@@ -215,9 +218,7 @@ const contentStops = [
 
 const menuStops = ['Criadores', 'Coleção', 'Sobre', 'Contato', 'Login', 'Register'];
 
-async function pressTab(page: Page) {
-  await page.keyboard.press('Tab');
-
+function readFocus(page: Page) {
   return page.evaluate(() => {
     const element = document.activeElement as HTMLElement;
     const { x, y, width, height } = element.getBoundingClientRect();
@@ -232,6 +233,11 @@ async function pressTab(page: Page) {
   });
 }
 
+async function expectTabStop(page: Page, name: string) {
+  await page.keyboard.press('Tab');
+  await expect.poll(() => readFocus(page)).toEqual({ name, outline: 'solid 2px', isUncovered: true });
+}
+
 for (const { width, stops } of [
   { width: 375, stops: ['Início', 'Abrir menu', ...contentStops] },
   { width: 1440, stops: ['Início', ...menuStops, ...contentStops] },
@@ -242,7 +248,7 @@ for (const { width, stops } of [
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
     for (const name of stops) {
-      expect(await pressTab(page)).toEqual({ name, outline: 'solid 2px', isUncovered: true });
+      await expectTabStop(page, name);
     }
   });
 }
@@ -254,11 +260,11 @@ test('menu do celular funciona só com o teclado e fecha quando o foco sai', asy
   await page.keyboard.press('Enter');
 
   for (const name of menuStops) {
-    expect(await pressTab(page)).toEqual({ name, outline: 'solid 2px', isUncovered: true });
+    await expectTabStop(page, name);
     if (name === 'Coleção') await page.screenshot({ path: `test-results/menu/${testInfo.project.name}-foco.png` });
   }
 
-  expect(await pressTab(page)).toEqual({ name: 'Ver Todos Coletores', outline: 'solid 2px', isUncovered: true });
+  await expectTabStop(page, 'Ver Todos Coletores');
   await expect(page.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false');
 });
 
