@@ -150,7 +150,7 @@ Arquivos
 - `index.html` na raiz: `lang="pt-BR"`, título, descrição, `theme-color`.
 - `src/index.css` com os tokens da tabela, base, `.btn`, foco e reveal. `src/useReveal.ts`.
 - Imagens: `cwebp -q 82` em `image.png`, `map.png` e nas quatro da coleção; avatar extraído do `Profile-image.svg` e salvo em WebP de 100 px; `icon.svg` redesenhado como SVG vetorial do mesmo triângulo. Apagar os originais pesados e os arquivos sem uso do defeito 23. Um logo só (os dois SVG são o mesmo desenho em tamanhos diferentes).
-- `src/main.tsx`, `src/App.tsx`, `src/components/Button.tsx`, `SectionTitle.tsx`, `Navbar.tsx`, `Hero.tsx`. Apagar `Navbar/`, `Header/`, `Button/`, `Pages/`, `sass/`. As outras seções continuam em `.jsx` no repositório, fora do build, até as etapas 2 e 3.
+- `src/main.tsx`, `src/App.tsx`, `src/components/Button.tsx`, `SectionTitle.tsx`, `Navbar.tsx`, `Hero.tsx`. Apagar `Navbar/`, `Header/`, `Button/`, `Pages/`, `sass/`. As outras seções continuam em `.jsx`, em `src/legacy/`, fora do build, até as etapas 2 e 3 (decisão 14).
 - `playwright.config.ts`, `tests/page.spec.ts` e `.github/workflows/ci.yml`: a cada push da branch, `npm ci`, build, `npx playwright install --with-deps`, testes em Chromium, Firefox e WebKit nas larguras 320, 375, 768, 1024, 1440 e 1920, com foto da página inteira guardada como artefato. O teste já falha se `scrollWidth` passar da largura da janela.
 
 Comportamento: barra fixa com links de âncora, menu recolhível no celular, topo no desenho novo.
@@ -173,11 +173,11 @@ Prova
 - `npm run build` sem erro.
 - CI verde, sem rolagem lateral em nenhuma das 6 larguras e nos 3 navegadores.
 - Fotos de 320, 768 e 1440 px conferidas: cartão do criador visível, grade 2x2 da coleção, painel "Porque escolher-nos" com os quatro cartões.
-- `git ls-files src/Components/MainContent src/Components/Collections src/Components/Articles/Article-ONE` não lista nada.
+- `git ls-files src/legacy/MainContent src/legacy/Collections src/legacy/Articles/Article-ONE` não lista nada.
 
 ### 3. Passos, Contato e Rodapé; fim do código antigo
 
-Arquivos: `Steps.tsx` e `Contact.tsx` (no lugar de `Articles/Article-TWO/`), `Footer.tsx` (no lugar de `Footer/`). Apagar `src/Components/` inteiro e remover `react-scroll`, `scrollreveal` e `sass` do `package.json`. `react-icons` fica, só com o conjunto `bi` (quatro logos, menu e fechar).
+Arquivos: `Steps.tsx` e `Contact.tsx` (no lugar de `Articles/Article-TWO/`), `Footer.tsx` (no lugar de `Footer/`). Apagar `src/legacy/` inteiro e remover `react-scroll`, `scrollreveal` e `sass` do `package.json`. `react-icons` fica, só com o conjunto `bi` (quatro logos, menu e fechar).
 
 Comportamento: itens 6 a 8 do desenho. Links do rodapé perdem o `target="_blank"`; ícones sociais viram links com nome acessível; formulário com validação nativa e o aviso de demonstração.
 

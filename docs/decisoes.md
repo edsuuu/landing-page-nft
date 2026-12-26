@@ -77,3 +77,15 @@ Uma entrada por decisão cara de desfazer: opções, escolha e motivo.
 
 - Escolha: Playwright em Chromium, Firefox e WebKit, larguras 320, 375, 768, 1024, 1440 e 1920, fotos como artefato.
 - Motivo: navegador na máquina de trabalho está proibido. O repositório é público, então os minutos do Actions não limitam.
+
+## 14. Código antigo em `src/legacy` até a etapa 3
+
+- Opções: deixar em `src/Components`; mudar para `src/legacy`.
+- Escolha: `src/legacy`, fora do build, apagado seção por seção.
+- Motivo: no macOS `src/Components` e `src/components` são a mesma pasta. Misturados, o git gravaria o caminho com a letra errada e o build quebraria no Linux do Actions.
+
+## 15. Brilho do topo preso à imagem
+
+- Opções: manter as elipses com `filter: blur` no fundo da página; degradê radial atrás da mão.
+- Escolha: degradê radial atrás da mão.
+- Motivo: o magenta sai de trás do título e do menu em qualquer largura, e o navegador não precisa desfocar uma área do tamanho da tela.
