@@ -10,7 +10,12 @@ const steps = [
   {
     icon: wallet,
     title: 'Configure sua carteira',
-    text: 'Depois de configurar sua carteira preferida, conecte-a ao OpenSea clicando no ícone da carteira no canto superior direito. Saiba mais sobre as carteiras que apoiamos.',
+    text: (
+      <>
+        Depois de configurar sua carteira preferida, <span className="whitespace-nowrap">conecte-a</span> ao OpenSea
+        clicando no ícone da carteira no canto superior direito. Saiba mais sobre as carteiras que apoiamos.
+      </>
+    ),
   },
   {
     icon: bag,
@@ -51,7 +56,7 @@ export function Steps() {
                 <img src={icon} alt="" width="64" height="64" loading="lazy" decoding="async" className="size-14 lg:size-16" />
               </div>
               <h3 className="mt-6 text-xl font-bold tracking-tight xl:text-2xl">{title}</h3>
-              <p className="mt-3 max-w-[34rem] leading-relaxed">{text}</p>
+              <p className="mt-3 max-w-[34rem] leading-relaxed text-pretty">{text}</p>
             </li>
           ))}
         </ol>

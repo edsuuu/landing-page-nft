@@ -33,7 +33,7 @@ export function About() {
           </div>
         </div>
 
-        <ul ref={gridRef} className="reveal grid w-full grid-cols-2 gap-3 sm:gap-6 lg:max-w-130 lg:justify-self-end">
+        <ul ref={gridRef} className="reveal grid w-full grid-cols-2 gap-3 sm:gap-6 lg:max-w-160 lg:justify-self-end">
           {benefits.map(({ icon, title, glow }) => (
             <li
               key={title}

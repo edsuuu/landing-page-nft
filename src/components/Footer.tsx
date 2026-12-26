@@ -57,7 +57,7 @@ export function Footer() {
       </div>
 
       <div className="shell flex flex-col gap-x-10 gap-y-2 pb-8 text-haze lg:flex-row lg:items-center">
-        <p className="lg:mr-auto">Copyright 2022 safira, todos os direitos reservados.</p>
+        <p className="text-balance lg:mr-auto">Copyright 2022 safira, todos os direitos reservados.</p>
         <a href="#" className={linkClass}>
           Política de Privacidade
         </a>

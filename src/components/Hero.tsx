@@ -6,7 +6,7 @@ export function Hero() {
   const demoRef = useReveal<HTMLDivElement>();
 
   return (
-    <section id="inicio" className="hero-backdrop overflow-clip">
+    <section id="inicio" className="hero-backdrop mb-section overflow-clip">
       <div className="shell grid gap-x-12 gap-y-10 pt-14 pb-24 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:grid-rows-[auto_auto] lg:gap-y-14 lg:pt-0 lg:pb-12">
         <div className="relative z-1 lg:self-end lg:pt-14 xl:pt-0">
           <h1 className="bg-linear-to-b from-lilac to-iris bg-clip-text font-display text-hero font-bold text-balance text-transparent">
@@ -33,7 +33,7 @@ export function Hero() {
           <img src={play} alt="" width="36" height="40" className="shrink-0 drop-shadow-[0_2px_10px_rgb(255_255_255/0.3)]" />
           <div>
             <h2 className="text-xl font-bold">Vamos começar!</h2>
-            <p className="mt-1 max-w-[21rem]">Assista a este rápido vídeo de demonstração para ver como começar.</p>
+            <p className="mt-1 max-w-[21rem] text-balance">Assista a este rápido vídeo de demonstração para ver como começar.</p>
           </div>
         </div>
       </div>
