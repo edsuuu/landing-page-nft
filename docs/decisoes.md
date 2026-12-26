@@ -108,3 +108,39 @@ Uma entrada por decisão cara de desfazer: opções, escolha e motivo.
 - Opções: tirar os links do rodapé; trocar por texto; manter com `href="#"`.
 - Escolha: manter com `href="#"`, sem abrir outra aba. Os ícones sociais e os termos, que eram texto e `span`, viraram links iguais.
 - Motivo: o conteúdo do rodapé fica como era e o teclado chega em todos. Por enquanto eles levam ao início da página; o destino certo é decisão do dono.
+
+## 19. O que o axe e os testes de teclado mudaram
+
+- O axe (regras A e AA da WCAG 2.0, 2.1 e 2.2) não achou violação em 375 px, com o menu fechado e aberto, nem em 1440 px. Nenhuma cor mudou por causa dele.
+- O axe não mede texto sobre degradê, que é quase toda a página. Um teste à parte esconde o texto, fotografa a página e compara a cor da letra com o pixel mais claro atrás dela. O valor mais apertado é 3,4:1, nos títulos de seção sobre o círculo lilás. São letras de 30 px ou mais, em que o AA pede 3:1.
+- O menu do celular fecha quando o foco sai dele. Antes ele ficava aberto por cima do botão seguinte.
+- O contorno de foco dos links do menu no celular ficou para dentro, porque o painel cortava as laterais.
+- A barra passou de 80% para 95% opaca. Nas fotos do WebKit o desfoque não aparece, e o texto da página disputava com o menu.
+- As seções usam `scroll-padding-top` no `html`, e não `scroll-margin-top` em cada uma. O efeito nas âncoras é o mesmo, e ele também evita que o foco pare embaixo da barra.
+
+## 20. Carga das imagens
+
+- Escolha: imagem do topo com `preload` no `index.html` e `fetchpriority="high"`; as outras com `loading="lazy"` e `decoding="async"`.
+- Exceção: o logo da barra e o triângulo do topo ficam sem `lazy`, porque já aparecem na primeira tela. Os dois são SVG pequenos que o Vite embute no JavaScript.
+- A foto do README saiu de `public` para `docs`: era 1,4 MB copiado para o build sem uso na página.
+
+Medido com `du -sh build`: 976 KB. Maiores arquivos em `build/assets`:
+
+| Arquivo | Tamanho |
+| --- | --- |
+| JavaScript | 267,86 KB (87,58 KB com gzip) |
+| `inter-extra` (caracteres raros) | 106,08 KB |
+| `map.webp` | 92,76 KB |
+| `inter-latin-ext` | 81,76 KB |
+| `hand.webp` | 64,78 KB |
+| `inter-latin` | 46,62 KB |
+| CSS | 39,19 KB (10,70 KB com gzip) |
+| `jura-latin` | 23,36 KB |
+
+Cada outro arquivo tem 25 KB ou menos. As fontes vêm divididas por alfabeto, e o navegador só baixa as partes que a página usa. Do `react-icons` entram só os seis ícones usados.
+
+## 21. GitHub Pages escrito e não testado
+
+- `.github/workflows/pages.yml` só roda por disparo manual. Não foi disparado, e o Pages continua desligado.
+- Conferido: o build aberto de uma subpasta, por um servidor local, respondeu 200 em todos os arquivos.
+- Falta para usar: juntar na `main`, ligar o Pages com a origem "GitHub Actions" e disparar o workflow `pages`.
