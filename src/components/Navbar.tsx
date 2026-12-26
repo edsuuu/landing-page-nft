@@ -30,7 +30,12 @@ export function Navbar() {
   }, [isOpen]);
 
   return (
-    <header className="sticky top-0 z-10 border-b border-white/30 bg-night/80 backdrop-blur-md">
+    <header
+      className="sticky top-0 z-10 border-b border-white/30 bg-night/80 backdrop-blur-md"
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+      }}
+    >
       <nav aria-label="Principal" className="shell flex h-18 items-center justify-between md:h-20">
         <a href="#inicio" className="grid size-11 place-items-center" onClick={() => setIsOpen(false)}>
           <img src={logo} alt="Início" width="42" height="42" />
@@ -57,7 +62,7 @@ export function Navbar() {
               <li key={href} className="border-b border-white/15 md:border-0">
                 <a
                   href={href}
-                  className="nav-link flex min-h-15 items-center px-gutter text-lg md:min-h-11 md:px-3"
+                  className="nav-link flex min-h-15 items-center px-gutter text-lg max-md:-outline-offset-4 md:min-h-11 md:px-3"
                   onClick={() => setIsOpen(false)}
                 >
                   <span>{label}</span>
