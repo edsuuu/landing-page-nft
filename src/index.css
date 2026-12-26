@@ -155,6 +155,10 @@
     border-width: 0 1px 1px 0;
   }
 
+  .contact-backdrop {
+    background: radial-gradient(46% 50% at 50% 50%, rgb(112 0 255 / 0.4), transparent);
+  }
+
   .about-panel {
     padding-left: max(var(--spacing-gutter), 50% - 50rem + var(--spacing-gutter));
   }
